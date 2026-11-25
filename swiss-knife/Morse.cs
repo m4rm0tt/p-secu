@@ -94,7 +94,7 @@ public class Morse
 
         foreach (var letter in text)
         {
-            result += _traductor[letter.ToString()];
+            result += _traductor[letter.ToString()] + " ";
         }
 
         return result;
@@ -109,17 +109,17 @@ public class Morse
             Console.Clear();
             
             Console.WriteLine("Traduction de votre texte en cours.");
-            Thread.Sleep(100);
+            Thread.Sleep(200);
             
             Console.Clear();
             
             Console.WriteLine("Traduction de votre texte en cours..");
-            Thread.Sleep(100);
+            Thread.Sleep(200);
             
             Console.Clear();
             
             Console.WriteLine("Traduction de votre texte en cours...");
-            Thread.Sleep(100);
+            Thread.Sleep(200);
         }
 
         Console.WriteLine("3");
@@ -130,17 +130,18 @@ public class Morse
         
         
         Console.Write("1");
-        Thread.Sleep(100);
+
+        for (int i = 0; i < 3; i++)
+        {
+            Thread.Sleep(300);
+            
+            Console.Write(".");
+        }
         
-        Console.Write(".");
-        Thread.Sleep(100);
-        
-        Console.Write("..");
-        Thread.Sleep(100);
-        
-        Console.WriteLine("...");
         Thread.Sleep(300);
         
-        Console.WriteLine($"\n Traduction : {result} ");
+        Console.Clear();
+        
+        Console.WriteLine($"\nTraduction : {result} ");
     }
 }
