@@ -57,6 +57,11 @@ public class Morse
         {
             _result = TranslateToMorse(_answer);
         }
+
+        if (_result is not null)
+        {
+            ShowResult(_result);
+        }
     }
     
     /// <summary>
@@ -93,5 +98,49 @@ public class Morse
         }
 
         return result;
+    }
+
+    public void ShowResult(string result)
+    {
+        Console.Clear();
+        
+        for (int i = 0; i < 3; i++)
+        {
+            Console.Clear();
+            
+            Console.WriteLine("Traduction de votre texte en cours.");
+            Thread.Sleep(100);
+            
+            Console.Clear();
+            
+            Console.WriteLine("Traduction de votre texte en cours..");
+            Thread.Sleep(100);
+            
+            Console.Clear();
+            
+            Console.WriteLine("Traduction de votre texte en cours...");
+            Thread.Sleep(100);
+        }
+
+        Console.WriteLine("3");
+        Thread.Sleep(1000);
+        
+        Console.WriteLine("2");
+        Thread.Sleep(1000);
+        
+        
+        Console.Write("1");
+        Thread.Sleep(100);
+        
+        Console.Write(".");
+        Thread.Sleep(100);
+        
+        Console.Write("..");
+        Thread.Sleep(100);
+        
+        Console.WriteLine("...");
+        Thread.Sleep(300);
+        
+        Console.WriteLine($"\n Traduction : {result} ");
     }
 }
