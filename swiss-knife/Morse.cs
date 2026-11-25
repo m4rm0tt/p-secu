@@ -100,6 +100,10 @@ public class Morse
         return result;
     }
 
+    /// <summary>
+    /// Affiche le résultat de la traduction
+    /// </summary>
+    /// <param name="result">Résultat de la traduction</param>
     public void ShowResult(string result)
     {
         Console.Clear();
