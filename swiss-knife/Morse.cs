@@ -2,7 +2,8 @@
 
 public class Morse
 {
-    private string _answer; // Réponse de l'utilisateur
+    private string? _answer; // Réponse de l'utilisateur
+    private string? _result; // Résultat de la traduction
 
     private Dictionary<string, string> _traductor = new Dictionary<string, string>()
     {
@@ -44,15 +45,53 @@ public class Morse
         {"9", "----."}
         
     }; // Dictionnaire contenant les association entres les lettres, les chiffres et le code morse
+
+    /// <summary>
+    /// Lance le convertisseur morse.
+    /// </summary>
+    public void Execute()
+    {
+        _answer = ShowMenu();
+
+        if (_answer is not null)
+        {
+            _result = TranslateToMorse(_answer);
+        }
+    }
     
-    public void ShowMenu()
+    /// <summary>
+    /// Affiche le menu du tools de morse et récupère le texte à traduire de l'utilisateur
+    /// </summary>
+    /// <returns>Texte à traduire en Morse</returns>
+    public string? ShowMenu()
     {
         Console.Clear();
         
         Console.Write("Entrez le texte que vous voulez traduire : ");
         
-        _answer = Console.ReadLine();
-        
-        Console.WriteLine(_answer);
+         string? answer = Console.ReadLine();
+
+         if (answer is not null)
+         {
+             answer = answer.ToUpper();
+         }
+
+        return answer;
+    }
+
+    /// <summary>
+    /// Traduis un texte en morse
+    /// </summary>
+    /// <returns>Texte traduis en morse</returns>
+    public string? TranslateToMorse(string text)
+    {
+        string result = "";
+
+        foreach (var letter in text)
+        {
+            result += _traductor[letter.ToString()];
+        }
+
+        return result;
     }
 }
