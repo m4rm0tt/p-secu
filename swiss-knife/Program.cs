@@ -63,6 +63,10 @@ class Program
         
     }
 
+    /// <summary>
+    /// Affiche le menu et récolte la réponse de l'utilisateur
+    /// </summary>
+    /// <returns>La réponse de l'utilisateur</returns>
     static int ShowMenu()
     {
         int answer;
