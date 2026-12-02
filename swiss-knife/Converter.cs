@@ -2,17 +2,46 @@
 
 public class Converter
 {
+    private int _answer;
+    private bool _valid = false;
+    
     public void Execute()
     {
-        Console.Clear();
-        Console.WriteLine("Hello World !");
+        _answer = ShowMenu();
+
+        while (!_valid)
+        {
+            switch(_answer)
+            {
+                case 1:
+                    break;
+                
+                case 2:
+                    break;
+                
+                case 3:
+                    break;
+                
+                case 4:
+                    break;
+                
+                case 5:
+                    break;
+                
+                case 6:
+                    break;
+                
+                default:
+                    break;
+            }
+        }
     }
     
     /// <summary>
     /// Affiche le menu et récolte la réponse de l'utilisateur
     /// </summary>
     /// <returns>La réponse de l'utilisateur</returns>
-    static int ShowMenu()
+    private int ShowMenu()
     {
         int answer;
         
@@ -88,4 +117,6 @@ public class Converter
             return ShowMenu();
         }
     }
+    
+    
 }
