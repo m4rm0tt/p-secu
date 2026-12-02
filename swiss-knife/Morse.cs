@@ -5,7 +5,7 @@ public class Morse
     private string? _answer; // Réponse de l'utilisateur
     private string? _result; // Résultat de la traduction
 
-    private Dictionary<string, string> _traductor = new Dictionary<string, string>()
+    private readonly Dictionary<string, string> _traductor = new Dictionary<string, string>()
     {
         {"A", ".-"},
         {"B", "-..."},
